@@ -1,0 +1,125 @@
+﻿<Window x:Class="Hotel.Pages.AddBookingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить бронь"
+        Height="400"
+        Width="750"
+        WindowStartupLocation="CenterScreen"
+        Background="#f8f9fb"
+        ResizeMode="NoResize">
+
+    <Border Background="White"
+            Padding="20"
+            Margin="10"
+            CornerRadius="10"
+            BorderBrush="#d0d4dc"
+            BorderThickness="1">
+
+        <StackPanel>
+
+            <TextBlock Text="Новая бронь"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Margin="0 0 0 15"/>
+
+            <Grid Margin="0 10 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Номер -->
+                <TextBlock Text="Номер:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+                <ComboBox x:Name="RoomBox"
+                          Grid.Row="0" Grid.Column="1"
+                          DisplayMemberPath="RoomType"
+                          SelectedValuePath="RoomId"
+                          Margin="5"
+                          SelectedValue="{Binding RoomId, Mode=TwoWay}"
+                    />
+
+                <!-- Клиент -->
+                <TextBlock Text="Клиент:" Grid.Row="1" Grid.Column="0" Margin="0,10,0,0" VerticalAlignment="Center"/>
+                <ComboBox x:Name="ClientBox"
+                          Grid.Row="1" Grid.Column="1"
+                          Margin="5 10 5 0"
+                          DisplayMemberPath="FullName"
+                          SelectedValuePath="ClientId"
+                          SelectedValue="{Binding ClientId, Mode=TwoWay}"
+                          />
+
+                <!-- Дата заезда -->
+                <TextBlock Text="Дата заезда:" Grid.Row="2" Grid.Column="0" Margin="0,10,0,0" VerticalAlignment="Center"/>
+                <DatePicker x:Name="CheckInPicker"
+                            Grid.Row="2" Grid.Column="1"
+                            Margin="5 10 5 0"
+                            SelectedDate="{Binding CheckInDate, Mode=TwoWay}"
+                            />
+
+                <!-- Дата выезда -->
+                <TextBlock Text="Дата выезда:" Grid.Row="3" Grid.Column="0" Margin="0,10,0,0" VerticalAlignment="Center"/>
+                <DatePicker x:Name="CheckOutPicker"
+                            Grid.Row="3" Grid.Column="1"
+                            Margin="5 10 5 0"
+                            SelectedDate="{Binding CheckOutDate, Mode=TwoWay}"/>
+
+                <!-- Статус -->
+                <TextBlock Text="Статус:" Grid.Row="4" Grid.Column="0" Margin="0,10,0,0" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="StatusBox"
+                      Grid.Row="4" Grid.Column="1"
+                      Margin="5 10 5 0"
+                      SelectedValue="{Binding Status, Mode=TwoWay}"
+                      SelectedValuePath="Content">      
+
+                    <ComboBoxItem Content="Подтверждено"/>
+                    <ComboBoxItem Content="Отменено"/>
+
+                </ComboBox>
+
+
+                <!-- Статус -->
+                <TextBlock Text="Стоимость:" Grid.Row="5" Grid.Column="0" Margin="0,10,0,0" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtTotalCost" Grid.Row="5" Grid.Column="1" Text="{Binding TotalCost, Mode=TwoWay}" Margin="0,10,0,0"/>
+
+            </Grid>
+
+            <!-- Кнопки -->
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0 20 0 0">
+                <Button Content="Создать"
+                        Width="120"
+                        Margin="5"
+                        Click="Create_Click"/>
+
+                <Button Content="Отмена"
+                        Width="120"
+                        Margin="5"
+                        Click="Cancel_Click"/>
+                <Button Content="Проверить"
+                        Width="120"
+                        Margin="5"
+                        Click="Check_Click"/>
+                <Button Content="Стоимость"
+                        Width="120"
+                        Margin="5"
+                        Click="Calc_Click"/>
+                <Button Content="Свободные"
+                        Width="120"
+                        Margin="5"
+                        Click="Free_Click"/>        
+            </StackPanel>
+
+        </StackPanel>
+
+    </Border>
+</Window>
